@@ -183,10 +183,14 @@ g .hs-k{text-anchor:middle}
 @media (prefers-reduced-motion:reduce){.lz-yavas,.lz-hizli{animation:none;opacity:.7}}
 .lz-etiket text{fill:#cfd6de;font-family:var(--font)}
 /* soru */
-.quiz{margin-top:26px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:6px 18px 12px}
-.quiz-bas{display:flex;align-items:center;justify-content:space-between}
+.quiz{margin-top:26px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:6px 18px}
+.quiz-bas{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.quiz-bas::-webkit-details-marker{display:none}
+.quiz-bas::before{content:"▸";font-size:22px;line-height:1;color:var(--soluk);transition:transform .15s}
+.quiz[open]>.quiz-bas::before{transform:rotate(90deg)}
+.quiz-bas:hover h3{color:var(--vurgu)}
 .quiz-bas h3{margin:12px 0}
-.skor{font-family:var(--mono);font-size:14px;background:var(--yuzey2);padding:2px 10px;border-radius:20px}
+.skor{margin-left:auto;font-family:var(--mono);font-size:14px;background:var(--yuzey2);padding:2px 10px;border-radius:20px}
 .soru{border-top:1px solid var(--cizgi);padding:12px 0}
 .soru-metin{font-weight:600;margin:0 0 8px}
 .siklar{display:grid;gap:6px}

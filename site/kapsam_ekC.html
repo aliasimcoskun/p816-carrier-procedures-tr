@@ -184,10 +184,14 @@ g .hs-k{text-anchor:middle}
 @media (prefers-reduced-motion:reduce){.lz-yavas,.lz-hizli{animation:none;opacity:.7}}
 .lz-etiket text{fill:#cfd6de;font-family:var(--font)}
 /* soru */
-.quiz{margin-top:26px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:6px 18px 12px}
-.quiz-bas{display:flex;align-items:center;justify-content:space-between}
+.quiz{margin-top:26px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;padding:6px 18px}
+.quiz-bas{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.quiz-bas::-webkit-details-marker{display:none}
+.quiz-bas::before{content:"▸";font-size:22px;line-height:1;color:var(--soluk);transition:transform .15s}
+.quiz[open]>.quiz-bas::before{transform:rotate(90deg)}
+.quiz-bas:hover h3{color:var(--vurgu)}
 .quiz-bas h3{margin:12px 0}
-.skor{font-family:var(--mono);font-size:14px;background:var(--yuzey2);padding:2px 10px;border-radius:20px}
+.skor{margin-left:auto;font-family:var(--mono);font-size:14px;background:var(--yuzey2);padding:2px 10px;border-radius:20px}
 .soru{border-top:1px solid var(--cizgi);padding:12px 0}
 .soru-metin{font-weight:600;margin:0 0 8px}
 .siklar{display:grid;gap:6px}
@@ -270,7 +274,7 @@ body.oynatici-acik main{padding-bottom:140px}
   .kart{height:300px}
 }
 
-/* Bölüm 2, parça a: a_dongu, a_case */
+/* Bölüm 2, parça a: a_dongu, a_case, a_airplan */
 .w-a-dongu .ad-adimlar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .w-a-dongu .ad-nokta{font:inherit;font-size:13px;width:32px;height:32px;border-radius:50%;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--metin);cursor:pointer}
 .w-a-dongu .ad-nokta:hover{border-color:var(--vurgu)}
@@ -304,6 +308,24 @@ body.oynatici-acik main{padding-bottom:140px}
 .w-a-case .ac-c1{background:var(--iyi-ac);border-color:var(--iyi)}.w-a-case .ac-c1 .ac-case{color:var(--iyi)}
 .w-a-case .ac-c2{background:var(--uyari-ac);border-color:var(--uyari)}.w-a-case .ac-c2 .ac-case{color:var(--uyari)}
 .w-a-case .ac-c3{background:var(--kotu-ac);border-color:var(--kotu)}.w-a-case .ac-c3 .ac-case{color:var(--kotu)}
+
+.w-a-airplan .aap-kaydir{overflow-x:auto}
+.w-a-airplan svg{min-width:560px;max-width:680px;margin:0 auto}
+.w-a-airplan .aap-alan{fill:none;stroke:var(--soluk);stroke-width:1;opacity:.6}
+.w-a-airplan .aap-dis{stroke-dasharray:5 4}
+.w-a-airplan .aap-yer{fill:var(--soluk);font-size:13px;font-weight:600;font-family:var(--font)}
+.w-a-airplan .aap-sag{text-anchor:end}
+.w-a-airplan .aap-birim{fill:var(--vurgu-ac);stroke:var(--vurgu)}
+.w-a-airplan .aap-belge{fill:var(--uyari-ac);stroke:var(--uyari)}
+.w-a-airplan .aap-ok{fill:none;stroke:var(--soluk);stroke-width:1.5;marker-end:url(#a-ap-ok)}
+.w-a-airplan .aap-talep{stroke-dasharray:5 4}
+.w-a-airplan .aap-okucu{fill:var(--soluk)}
+.w-a-airplan .aap-lejant{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--soluk)}
+.w-a-airplan .aap-lejant span{display:inline-flex;align-items:center;gap:7px}
+.w-a-airplan .aap-lejant i{width:16px;height:14px;border:1px solid}
+.w-a-airplan .aap-l-birim{background:var(--vurgu-ac);border-color:var(--vurgu) !important;border-radius:5px}
+.w-a-airplan .aap-l-belge{background:var(--uyari-ac);border-color:var(--uyari) !important}
+.w-a-airplan .aap-lejant .aap-l-talep{width:24px;height:0;border:0;border-top:2px dashed var(--soluk)}
 
 /* Bölüm 2, parça b: b_isaretler ve b_kalkis bileşenleri */
 .w-b-isaretler .bis-mod,.w-b-kalkis .bkl-sec{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}

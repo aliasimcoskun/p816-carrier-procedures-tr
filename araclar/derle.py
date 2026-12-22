@@ -503,8 +503,8 @@ def main():
                           f'<div class="siklar">{opts}</div><div class="aciklama" hidden>'
                           f'<p>{inline(q["a"])}</p><p class="soru-kaynak">Kaynak: {pages_label(q["refs"])} '
                           f'({", ".join(q["refs"])})</p></div></div>')
-            parts.append(f'<div class="quiz" data-sec="{s["id"]}"><div class="quiz-bas"><h3>Bölüm soruları</h3>'
-                         f'<span class="skor" data-skor="{s["id"]}">0 / {len(sq)}</span></div>{"".join(qs)}</div>')
+            parts.append(f'<details class="quiz" data-sec="{s["id"]}"><summary class="quiz-bas"><h3>Bölüm soruları</h3>'
+                         f'<span class="skor" data-skor="{s["id"]}">0 / {len(sq)}</span></summary>{"".join(qs)}</details>')
         parts.append("</section>")
         main_parts.append("".join(parts))
 
