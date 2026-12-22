@@ -37,6 +37,9 @@ Akışın özeti:
 5. Her **filo** → kendi günlük uçuş programını (*daily flight schedule*) hazırlar ve dağıtır
 @k 2-1.16, 2-1.17, 2-1.22..2-1.24, 2-2.20
 
+@w a_airplan
+@k 2-1.12..2-1.14, 2-1.16..2-1.18, 2-1.22..2-1.24, 2-2.20, 2-2.21
+
 ### Air Plan'ın içeriği
 
 Air Plan şu bilgileri içerir:
