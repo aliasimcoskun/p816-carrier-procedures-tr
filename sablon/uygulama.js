@@ -27,11 +27,25 @@
     store("p816-tema", next);
   });
 
-  /* ---------- menü (mobil) ---------- */
+  /* ---------- içindekiler paneli ----------
+     Masaüstü: açık başlar, kapatma tercihi saklanır (sayfa açılırken derle.py > YAN_JS uygular).
+     Mobil: kapalı başlar, bir bağlantıya basınca kapanır. */
   var menu = $(".menu-btn"), yan = $(".yan");
   if (menu && yan) {
-    menu.addEventListener("click", function () { yan.classList.toggle("acik"); });
-    $$(".yan a").forEach(function (a) { a.addEventListener("click", function () { yan.classList.remove("acik"); }); });
+    var kok = document.documentElement, mobil = window.matchMedia("(max-width:900px)");
+    var menuDurum = function () {
+      var acik = mobil.matches ? yan.classList.contains("acik") : !kok.classList.contains("yan-kapali");
+      menu.setAttribute("aria-expanded", acik ? "true" : "false");
+      menu.title = acik ? "İçindekileri kapat" : "İçindekileri aç";
+    };
+    menu.addEventListener("click", function () {
+      if (mobil.matches) yan.classList.toggle("acik");
+      else store("p816-yan", kok.classList.toggle("yan-kapali") ? "kapali" : "acik");
+      menuDurum();
+    });
+    $$(".yan a").forEach(function (a) { a.addEventListener("click", function () { yan.classList.remove("acik"); menuDurum(); }); });
+    window.addEventListener("resize", menuDurum);
+    menuDurum();
   }
 
   /* ---------- kaynak (orijinal metin) ---------- */

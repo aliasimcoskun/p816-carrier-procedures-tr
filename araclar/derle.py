@@ -367,10 +367,14 @@ def header(meta, chapters, current, extra_buttons=""):
             f'<div class="ust-araclar">{extra_buttons}<button class="btn" id="tema" aria-label="Tema">◐</button></div></header>')
 
 
+# Panel kapatılmışsa sayfa çizilmeden önce uygulanır; yoksa her açılışta bir an görünür.
+YAN_JS = 'try{if(localStorage.getItem("p816-yan")==="kapali")document.documentElement.classList.add("yan-kapali")}catch(e){}'
+
+
 def doc(title, css, body, js, cls=""):
     return (f'<!doctype html>\n<html lang="tr"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>'
-            f'<style>{css}</style></head><body class="{cls}">{body}<script>{js}</script></body></html>')
+            f'<style>{css}</style><script>{YAN_JS}</script></head><body class="{cls}">{body}<script>{js}</script></body></html>')
 
 
 # ---------------------------------------------------------------- üret
